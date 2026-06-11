@@ -1,0 +1,794 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>6. Análisis Exploratorio de Datos (EDA) &#8212; My Jupyter Book</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'secciones/analisis';</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">My Jupyter Book</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Proyecto Análisis deterioro de Medidores
+                </a>
+            </li>
+        </ul>
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../deterioro.html"><strong>1. Contexto</strong></a></li>
+
+
+
+
+
+
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/secciones/analisis.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>6. Análisis Exploratorio de Datos (EDA)</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#"><strong>6. Análisis Exploratorio de Datos (EDA)</strong></a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-univariado"><strong>6.1 Análisis univariado</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#variable-prioridad-cambio"><strong>6.1.1 Variable prioridad_cambio</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#variables-numericas-criticas-edad-y-deterioro"><strong>6.1.2 Variables Numéricas Críticas (Edad y Deterioro)</strong></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#histograma-interactivo-para-la-edad-del-medidor">Histograma Interactivo para la Edad del Medidor</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#histograma-interactivo-para-el-deterioro-del-consumo">Histograma Interactivo para el Deterioro del Consumo</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#variables-categoricas-criticas-tecnologia-y-metodo-facturado"><strong>6.1.3 Variables Categóricas Críticas (Tecnología y Método Facturado)</strong></a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#conteo-de-tecnologia-de-medidores">Conteo de Tecnología de Medidores</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Conteo de Tecnología de Medidores</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-bivariado-cruces-vs-variable-respuesta"><strong>6.2 Análisis Bivariado (Cruces vs. Variable Respuesta)</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#edad-del-medidor-vs-prioridad-de-cambio-validacion-de-obsolescencia"><strong>6.2.1 Edad del Medidor vs. Prioridad de Cambio (Validación de Obsolescencia)</strong></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#aseguramos-que-la-edad-sea-numerica-ya-sabemos-que-es-int64-pero-esto-limpia-cualquier-anomalia">1. Aseguramos que la edad sea numérica (ya sabemos que es int64, pero esto limpia cualquier anomalía)</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#forzamos-a-que-prioridad-cambio-sea-de-tipo-entero-para-evitar-problemas-de-mapeo">2. Forzamos a que prioridad_cambio sea de tipo entero para evitar problemas de mapeo</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#mapeamos-las-etiquetas-usando-un-diccionario-seguro">3. Mapeamos las etiquetas usando un diccionario seguro</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#filtramos-el-dataframe-para-excluir-filas-que-no-tengan-un-mapeo-valido-para-que-no-pasen-nan-a-plotly">4. Filtramos el DataFrame para excluir filas que no tengan un mapeo válido (para que no pasen NaN a Plotly)</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#volvemos-a-limpiar-cualquier-fila-donde-la-edad-haya-quedado-vacia">5. Volvemos a limpiar cualquier fila donde la Edad haya quedado vacía</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#dibujamos-el-boxplot-interactivo">6. Dibujamos el Boxplot interactivo</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#ajuste-extra-para-asegurar-que-el-eje-y-se-escale-automaticamente-y-se-muestre-limpio">Ajuste extra para asegurar que el eje Y se escale automáticamente y se muestre limpio</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deterioro-del-consumo-vs-prioridad-de-cambio-validacion-de-submedicion"><strong>6.2.2 Deterioro del Consumo vs. Prioridad de Cambio (Validación de Submedición)</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tecnologia-vs-prioridad-de-cambio-grafico-apilado-al-100"><strong>6.2.3 Tecnología vs. Prioridad de Cambio (Gráfico Apilado al 100%)</strong></a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#calculamos-las-proporciones-cruzadas">Calculamos las proporciones cruzadas</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#despivotamos-para-plotly">Despivotamos para Plotly</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-multivariado-y-correlacion"><strong>6.3 Análisis Multivariado y Correlación</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#matriz-de-correlacion-numerica-interactiva"><strong>6.3.1 Matriz de Correlación Numérica Interactiva</strong></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#seleccionamos-las-columnas-numericas-clave">Seleccionamos las columnas numéricas clave</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#simulacion-de-mapa-geografico-scatter-espacial"><strong>6.3.2 Simulación de Mapa Geográfico (Scatter Espacial)</strong></a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#aseguramos-la-limpieza-previa-de-etiquetas">1. Aseguramos la limpieza previa de etiquetas</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#calculamos-las-proporciones-de-cambio-agrupadas-por-barrio">2. Calculamos las proporciones de cambio agrupadas por Barrio</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#multiplicamos-por-100-para-tener-el-valor-en-porcentaje-real-de-criticidad">Multiplicamos por 100 para tener el valor en porcentaje real de criticidad</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#contamos-cuantos-medidores-totales-tiene-cada-barrio-para-evitar-mostrar">3. Contamos cuántos medidores totales tiene cada barrio para evitar mostrar</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#barrios-con-1-solo-medidor-que-distorsionen-el-porcentaje-opcional-pero-muy-tecnico">barrios con 1 solo medidor que distorsionen el porcentaje (opcional pero muy técnico)</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#unimos-las-tablas">Unimos las tablas</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#filtramos-para-quedarnos-con-barrios-que-tengan-una-muestra-representativa-ej-mas-de-50-medidores">Filtramos para quedarnos con barrios que tengan una muestra representativa (ej. más de 50 medidores)</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#seleccionamos-el-top-20-de-barrios-con-mayor-porcentaje-de-medidores-a-cambiar">4. Seleccionamos el Top 20 de barrios con mayor porcentaje de medidores a cambiar</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#ordenamos-de-menor-a-mayor-para-que-en-el-grafico-horizontal-el-peor-quede-arriba">Ordenamos de menor a mayor para que en el gráfico horizontal el peor quede arriba</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#creamos-el-grafico-de-barras-horizontales-interactivo-con-plotly">5. Creamos el gráfico de barras horizontales interactivo con Plotly</a></li>
+</ul>
+
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="analisis-exploratorio-de-datos-eda">
+<h1><strong>6. Análisis Exploratorio de Datos (EDA)</strong><a class="headerlink" href="#analisis-exploratorio-de-datos-eda" title="Link to this heading">#</a></h1>
+<section id="analisis-univariado">
+<h2><strong>6.1 Análisis univariado</strong><a class="headerlink" href="#analisis-univariado" title="Link to this heading">#</a></h2>
+<p>def resumen(variable):
+return {
+“mean”: variable.mean(),
+“sd”: variable.std(),
+“median”: variable.median(),
+“IQR”: variable.quantile(0.75) - variable.quantile(0.25),
+“min”: variable.min(),
+“max”: variable.max(),
+“Q1”: variable.quantile(0.25),
+“Q3”: variable.quantile(0.75),
+}</p>
+<section id="variable-prioridad-cambio">
+<h3><strong>6.1.1 Variable prioridad_cambio</strong><a class="headerlink" href="#variable-prioridad-cambio" title="Link to this heading">#</a></h3>
+<p>frecuencia = df[‘prioridad_cambio’].value_counts().sort_index()
+proporciones = df[‘prioridad_cambio’].value_counts(normalize=True).sort_index() * 100
+#combinar en dataframe
+df_plot = pd.DataFrame({
+“Tipo”: [“No cambiar”, “Cambiar”],
+“Frecuencia”: frecuencia.values,
+“Proporcion”: proporciones.values
+})</p>
+<p>fig = px.bar(
+df_plot,
+x=”Tipo”,
+y=”Frecuencia”,
+color=”Tipo”,
+color_discrete_sequence=[“#1f77b4”, “#1f77b4”],
+text=df_plot.apply(lambda x: f”{x[‘Frecuencia’]:,}<br>{x[‘Proporcion’]:.2f}%”, axis=1),
+)</p>
+<p>fig.update_traces(
+textposition=”outside”,
+hovertemplate=”<b>%{x}</b><br>Cantidad: %{y:,}<br>%{text}<extra></extra>”
+)</p>
+<p>fig.update_layout(
+title=”Distribución de prioridades: cambiar vs no cambiar”,
+xaxis_title=”Tipo de prioridad”,
+yaxis_title=”Número de cambios”,
+plot_bgcolor=”white”,
+yaxis=dict(gridcolor=”lightgrey”),
+showlegend=False
+)</p>
+<p>display(HTML(fig.to_html(include_plotlyjs=”cdn”, full_html=False)))</p>
+<p><strong>Análisis de Desbalance de la Variable Respuesta</strong></p>
+<p>Se observa un desbalance severo en la variable respuesta prioridad_cambio. Con un universo total de <em>397,716 medidores evaluados</em>, la distribución de las clases se comporta de la siguiente manera:</p>
+<p><strong>Clase 0 (Estado Normal):</strong> Un total de 49,101 registros (12.35%) corresponden a medidores que operan bajo parámetros estandarizados y no requieren una intervención inmediata.</p>
+<p><strong>Clase 1 (Prioridad de Cambio):</strong> Un total de 348,615 registros (87.65%) corresponden a dispositivos catalogados bajo prioridad de cambio debido a alertas críticas de submedición, obsolescencia o frenado físico.</p>
+</section>
+<section id="variables-numericas-criticas-edad-y-deterioro">
+<h3><strong>6.1.2 Variables Numéricas Críticas (Edad y Deterioro)</strong><a class="headerlink" href="#variables-numericas-criticas-edad-y-deterioro" title="Link to this heading">#</a></h3>
+</section>
+</section>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="histograma-interactivo-para-la-edad-del-medidor">
+<h1>Histograma Interactivo para la Edad del Medidor<a class="headerlink" href="#histograma-interactivo-para-la-edad-del-medidor" title="Link to this heading">#</a></h1>
+<p>fig_edad = px.histogram(df, x=”Edad del Medidor”,
+marginal=”box”,
+title=”Distribución de la Edad del Medidor”,
+labels={“Edad del Medidor”: “Antigüedad (Años)”, “count”: “Cantidad de Medidores”},
+color_discrete_sequence=[‘#1f77b4’])
+fig_edad.update_layout(template=”plotly_white”)
+fig_edad.show()</p>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="histograma-interactivo-para-el-deterioro-del-consumo">
+<h1>Histograma Interactivo para el Deterioro del Consumo<a class="headerlink" href="#histograma-interactivo-para-el-deterioro-del-consumo" title="Link to this heading">#</a></h1>
+<p>fig_deterioro = px.histogram(df, x=”Deterioro del Consumo”,
+marginal=”box”,
+title=”Distribución del Deterioro del Consumo”,
+labels={“Deterioro del Consumo”: “Porcentaje o Índice de Caída”, “count”: “Cantidad de Registros”},
+color_discrete_sequence=[‘#ff7f0e’])
+fig_deterioro.update_layout(template=”plotly_white”)
+fig_deterioro.show()</p>
+<section id="variables-categoricas-criticas-tecnologia-y-metodo-facturado">
+<h2><strong>6.1.3 Variables Categóricas Críticas (Tecnología y Método Facturado)</strong><a class="headerlink" href="#variables-categoricas-criticas-tecnologia-y-metodo-facturado" title="Link to this heading">#</a></h2>
+</section>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="conteo-de-tecnologia-de-medidores">
+<h1>Conteo de Tecnología de Medidores<a class="headerlink" href="#conteo-de-tecnologia-de-medidores" title="Link to this heading">#</a></h1>
+<p>df_tec = df[‘Tecnologia’].value_counts().reset_index()
+fig_tec = px.bar(df_tec, x=’count’, y=’Tecnologia’,
+orientation=’h’,
+title=”Frecuencia por Tecnología de Medidores”,
+labels={‘count’: ‘Cantidad de Medidores’, ‘Tecnologia’: ‘Tipo de Tecnología’},
+color=’Tecnologia’, color_discrete_sequence=[‘#ff7f0e’])
+fig_tec.update_layout(template=”plotly_white”, showlegend=False)
+fig_tec.show()</p>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>Conteo de Tecnología de Medidores<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
+<p>df_tec = df[‘Ultimo Metodo Facturado’].value_counts().reset_index()
+fig_tec = px.bar(df_tec, x=’count’, y=’Ultimo Metodo Facturado’,
+orientation=’h’,
+title=”Frecuencia por Último Método de Facturación”,
+labels={‘count’: ‘Cantidad de Medidores’, ‘Ultimo Metodo Facturado’: ‘Tipo de Método’},
+color=’Ultimo Metodo Facturado’, color_discrete_sequence=[‘#1f77b4’])
+fig_tec.update_layout(template=”plotly_white”, showlegend=False)
+fig_tec.show()</p>
+<section id="analisis-bivariado-cruces-vs-variable-respuesta">
+<h2><strong>6.2 Análisis Bivariado (Cruces vs. Variable Respuesta)</strong><a class="headerlink" href="#analisis-bivariado-cruces-vs-variable-respuesta" title="Link to this heading">#</a></h2>
+<section id="edad-del-medidor-vs-prioridad-de-cambio-validacion-de-obsolescencia">
+<h3><strong>6.2.1 Edad del Medidor vs. Prioridad de Cambio (Validación de Obsolescencia)</strong><a class="headerlink" href="#edad-del-medidor-vs-prioridad-de-cambio-validacion-de-obsolescencia" title="Link to this heading">#</a></h3>
+</section>
+</section>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="aseguramos-que-la-edad-sea-numerica-ya-sabemos-que-es-int64-pero-esto-limpia-cualquier-anomalia">
+<h1>1. Aseguramos que la edad sea numérica (ya sabemos que es int64, pero esto limpia cualquier anomalía)<a class="headerlink" href="#aseguramos-que-la-edad-sea-numerica-ya-sabemos-que-es-int64-pero-esto-limpia-cualquier-anomalia" title="Link to this heading">#</a></h1>
+<p>df[‘Edad del Medidor’] = pd.to_numeric(df[‘Edad del Medidor’], errors=’coerce’)</p>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="forzamos-a-que-prioridad-cambio-sea-de-tipo-entero-para-evitar-problemas-de-mapeo">
+<h1>2. Forzamos a que prioridad_cambio sea de tipo entero para evitar problemas de mapeo<a class="headerlink" href="#forzamos-a-que-prioridad-cambio-sea-de-tipo-entero-para-evitar-problemas-de-mapeo" title="Link to this heading">#</a></h1>
+<p>df[‘prioridad_cambio’] = pd.to_numeric(df[‘prioridad_cambio’], errors=’coerce’).fillna(-1).astype(int)</p>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="mapeamos-las-etiquetas-usando-un-diccionario-seguro">
+<h1>3. Mapeamos las etiquetas usando un diccionario seguro<a class="headerlink" href="#mapeamos-las-etiquetas-usando-un-diccionario-seguro" title="Link to this heading">#</a></h1>
+<p>df[‘prioridad_label’] = df[‘prioridad_cambio’].map({0: ‘No cambiar (0)’, 1: ‘Cambiar (1)’})</p>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="filtramos-el-dataframe-para-excluir-filas-que-no-tengan-un-mapeo-valido-para-que-no-pasen-nan-a-plotly">
+<h1>4. Filtramos el DataFrame para excluir filas que no tengan un mapeo válido (para que no pasen NaN a Plotly)<a class="headerlink" href="#filtramos-el-dataframe-para-excluir-filas-que-no-tengan-un-mapeo-valido-para-que-no-pasen-nan-a-plotly" title="Link to this heading">#</a></h1>
+<p>df_clean = df[df[‘prioridad_label’].isin([‘No cambiar (0)’, ‘Cambiar (1)’])].copy()</p>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="volvemos-a-limpiar-cualquier-fila-donde-la-edad-haya-quedado-vacia">
+<h1>5. Volvemos a limpiar cualquier fila donde la Edad haya quedado vacía<a class="headerlink" href="#volvemos-a-limpiar-cualquier-fila-donde-la-edad-haya-quedado-vacia" title="Link to this heading">#</a></h1>
+<p>df_clean = df_clean.dropna(subset=[‘Edad del Medidor’])</p>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="dibujamos-el-boxplot-interactivo">
+<h1>6. Dibujamos el Boxplot interactivo<a class="headerlink" href="#dibujamos-el-boxplot-interactivo" title="Link to this heading">#</a></h1>
+<p>fig_box_edad = px.box(df_clean,
+x=”prioridad_label”,
+y=”Edad del Medidor”,
+color=”prioridad_label”,
+title=”Análisis Compartivo: Edad del Medidor según Estado de Prioridad”,
+labels={“prioridad_label”: “Estado del Activo”, “Edad del Medidor”: “Antigüedad (Años)”},
+color_discrete_map={‘No cambiar (0)’: ‘#2ca02c’, ‘Cambiar (1)’: ‘#d62728’})</p>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="ajuste-extra-para-asegurar-que-el-eje-y-se-escale-automaticamente-y-se-muestre-limpio">
+<h1>Ajuste extra para asegurar que el eje Y se escale automáticamente y se muestre limpio<a class="headerlink" href="#ajuste-extra-para-asegurar-que-el-eje-y-se-escale-automaticamente-y-se-muestre-limpio" title="Link to this heading">#</a></h1>
+<p>fig_box_edad.update_layout(
+template=”plotly_white”,
+showlegend=False,
+yaxis=dict(autorange=True, title=”Antigüedad (Años)”)
+)</p>
+<p>fig_box_edad.show()</p>
+<section id="deterioro-del-consumo-vs-prioridad-de-cambio-validacion-de-submedicion">
+<h2><strong>6.2.2 Deterioro del Consumo vs. Prioridad de Cambio (Validación de Submedición)</strong><a class="headerlink" href="#deterioro-del-consumo-vs-prioridad-de-cambio-validacion-de-submedicion" title="Link to this heading">#</a></h2>
+<p>fig_box_det = px.box(df, x=”prioridad_label”, y=”Deterioro del Consumo”,
+color=”prioridad_label”,
+title=”Análisis Comparativo: Deterioro del Consumo según Estado de Prioridad”,
+labels={“prioridad_label”: “Estado del Activo”, “Deterioro del Consumo”: “Variación del Consumo”},
+color_discrete_map={‘Normal (0)’: ‘#2ca02c’, ‘Prioridad de Cambio (1)’: ‘#d62728’})
+fig_box_det.update_layout(template=”plotly_white”, showlegend=False)
+fig_box_det.show()</p>
+</section>
+<section id="tecnologia-vs-prioridad-de-cambio-grafico-apilado-al-100">
+<h2><strong>6.2.3 Tecnología vs. Prioridad de Cambio (Gráfico Apilado al 100%)</strong><a class="headerlink" href="#tecnologia-vs-prioridad-de-cambio-grafico-apilado-al-100" title="Link to this heading">#</a></h2>
+</section>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="calculamos-las-proporciones-cruzadas">
+<h1>Calculamos las proporciones cruzadas<a class="headerlink" href="#calculamos-las-proporciones-cruzadas" title="Link to this heading">#</a></h1>
+<p>df_cross = pd.crosstab(df[‘Tecnologia’], df[‘prioridad_label’], normalize=’index’).reset_index()</p>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="despivotamos-para-plotly">
+<h1>Despivotamos para Plotly<a class="headerlink" href="#despivotamos-para-plotly" title="Link to this heading">#</a></h1>
+<p>df_cross_melt = df_cross.melt(id_vars=’Tecnologia’, value_name=’Proporción’)</p>
+<p>fig_stack = px.bar(df_cross_melt, x=’Tecnologia’, y=’Proporción’, color=’prioridad_label’,
+title=”Proporción del Estado de Prioridad según la Tecnología del Medidor”,
+labels={‘Proporción’: ‘Porcentaje (0.0 a 1.0)’, ‘Tecnologia’: ‘Tecnología’},
+color_discrete_map={‘Normal (0)’: ‘#2ca02c’, ‘Prioridad de Cambio (1)’: ‘#d62728’})
+fig_stack.update_layout(template=”plotly_white”, barmode=’stack’)
+fig_stack.show()</p>
+<section id="analisis-multivariado-y-correlacion">
+<h2><strong>6.3 Análisis Multivariado y Correlación</strong><a class="headerlink" href="#analisis-multivariado-y-correlacion" title="Link to this heading">#</a></h2>
+<section id="matriz-de-correlacion-numerica-interactiva">
+<h3><strong>6.3.1 Matriz de Correlación Numérica Interactiva</strong><a class="headerlink" href="#matriz-de-correlacion-numerica-interactiva" title="Link to this heading">#</a></h3>
+</section>
+</section>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="seleccionamos-las-columnas-numericas-clave">
+<h1>Seleccionamos las columnas numéricas clave<a class="headerlink" href="#seleccionamos-las-columnas-numericas-clave" title="Link to this heading">#</a></h1>
+<p>columnas_num = [‘Edad del Medidor’, ‘Deterioro del Consumo’, ‘Ultimo Consumo Facturado’, ‘Promedio de Consumo Real’, ‘prioridad_cambio’]
+corr_matrix = df[columnas_num].corr()</p>
+<p>fig_heat = px.imshow(corr_matrix,
+text_auto=’.2f’, # Muestra el valor con dos decimales dentro del cuadro
+aspect=”auto”,
+title=”Matriz de Correlación Interactiva (Pearson)”,
+color_continuous_scale=’RdBu_r’, # Escala de Azul (positivo) a Rojo (negativo)
+labels=dict(color=”Coeficiente”))
+fig_heat.show()</p>
+<section id="simulacion-de-mapa-geografico-scatter-espacial">
+<h2><strong>6.3.2 Simulación de Mapa Geográfico (Scatter Espacial)</strong><a class="headerlink" href="#simulacion-de-mapa-geografico-scatter-espacial" title="Link to this heading">#</a></h2>
+</section>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="aseguramos-la-limpieza-previa-de-etiquetas">
+<h1>1. Aseguramos la limpieza previa de etiquetas<a class="headerlink" href="#aseguramos-la-limpieza-previa-de-etiquetas" title="Link to this heading">#</a></h1>
+<p>df[‘prioridad_cambio’] = pd.to_numeric(df[‘prioridad_cambio’], errors=’coerce’).fillna(0).astype(int)
+df[‘prioridad_label’] = df[‘prioridad_cambio’].map({0: ‘No cambiar (0)’, 1: ‘Cambiar (1)’})</p>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="calculamos-las-proporciones-de-cambio-agrupadas-por-barrio">
+<h1>2. Calculamos las proporciones de cambio agrupadas por Barrio<a class="headerlink" href="#calculamos-las-proporciones-de-cambio-agrupadas-por-barrio" title="Link to this heading">#</a></h1>
+<p>df_barrio = pd.crosstab(df[‘Barrio’], df[‘prioridad_label’], normalize=’index’).reset_index()</p>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="multiplicamos-por-100-para-tener-el-valor-en-porcentaje-real-de-criticidad">
+<h1>Multiplicamos por 100 para tener el valor en porcentaje real de criticidad<a class="headerlink" href="#multiplicamos-por-100-para-tener-el-valor-en-porcentaje-real-de-criticidad" title="Link to this heading">#</a></h1>
+<p>df_barrio[‘Porcentaje_Critico’] = df_barrio[‘Cambiar (1)’] * 100</p>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="contamos-cuantos-medidores-totales-tiene-cada-barrio-para-evitar-mostrar">
+<h1>3. Contamos cuántos medidores totales tiene cada barrio para evitar mostrar<a class="headerlink" href="#contamos-cuantos-medidores-totales-tiene-cada-barrio-para-evitar-mostrar" title="Link to this heading">#</a></h1>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="barrios-con-1-solo-medidor-que-distorsionen-el-porcentaje-opcional-pero-muy-tecnico">
+<h1>barrios con 1 solo medidor que distorsionen el porcentaje (opcional pero muy técnico)<a class="headerlink" href="#barrios-con-1-solo-medidor-que-distorsionen-el-porcentaje-opcional-pero-muy-tecnico" title="Link to this heading">#</a></h1>
+<p>conteo_medidores = df[‘Barrio’].value_counts().reset_index()
+conteo_medidores.columns = [‘Barrio’, ‘Total_Medidores’]</p>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="unimos-las-tablas">
+<h1>Unimos las tablas<a class="headerlink" href="#unimos-las-tablas" title="Link to this heading">#</a></h1>
+<p>df_barrio = df_barrio.merge(conteo_medidores, on=’Barrio’)</p>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="filtramos-para-quedarnos-con-barrios-que-tengan-una-muestra-representativa-ej-mas-de-50-medidores">
+<h1>Filtramos para quedarnos con barrios que tengan una muestra representativa (ej. más de 50 medidores)<a class="headerlink" href="#filtramos-para-quedarnos-con-barrios-que-tengan-una-muestra-representativa-ej-mas-de-50-medidores" title="Link to this heading">#</a></h1>
+<p>df_barrio_filtrado = df_barrio[df_barrio[‘Total_Medidores’] &gt; 50].copy()</p>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="seleccionamos-el-top-20-de-barrios-con-mayor-porcentaje-de-medidores-a-cambiar">
+<h1>4. Seleccionamos el Top 20 de barrios con mayor porcentaje de medidores a cambiar<a class="headerlink" href="#seleccionamos-el-top-20-de-barrios-con-mayor-porcentaje-de-medidores-a-cambiar" title="Link to this heading">#</a></h1>
+<p>top_barrios = df_barrio_filtrado.sort_values(by=’Porcentaje_Critico’, ascending=False).head(20)</p>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="ordenamos-de-menor-a-mayor-para-que-en-el-grafico-horizontal-el-peor-quede-arriba">
+<h1>Ordenamos de menor a mayor para que en el gráfico horizontal el peor quede arriba<a class="headerlink" href="#ordenamos-de-menor-a-mayor-para-que-en-el-grafico-horizontal-el-peor-quede-arriba" title="Link to this heading">#</a></h1>
+<p>top_barrios = top_barrios.sort_values(by=’Porcentaje_Critico’, ascending=True)</p>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="creamos-el-grafico-de-barras-horizontales-interactivo-con-plotly">
+<h1>5. Creamos el gráfico de barras horizontales interactivo con Plotly<a class="headerlink" href="#creamos-el-grafico-de-barras-horizontales-interactivo-con-plotly" title="Link to this heading">#</a></h1>
+<p>fig_barrios = px.bar(
+top_barrios,
+x=’Porcentaje_Critico’,
+y=’Barrio’,
+orientation=’h’,
+title=”Top 20 Barrios con Mayor Índice de Criticidad (Prioridad de Cambio)”,
+labels={‘Porcentaje_Critico’: ‘Medidores en Prioridad de Cambio (%)’, ‘Barrio’: ‘Barrio’},
+color=’Porcentaje_Critico’,
+color_continuous_scale=’Oranges’, # Escala de naranjas a rojos para denotar riesgo
+text_auto=’.1f’ # Muestra el porcentaje exacto al final de cada barra
+)</p>
+<p>fig_barrios.update_layout(
+template=”plotly_white”,
+xaxis=dict(ticksuffix=”%”),
+height=700,
+showlegend=False
+)</p>
+<p>fig_barrios.show()</p>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./secciones"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#"><strong>6. Análisis Exploratorio de Datos (EDA)</strong></a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-univariado"><strong>6.1 Análisis univariado</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#variable-prioridad-cambio"><strong>6.1.1 Variable prioridad_cambio</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#variables-numericas-criticas-edad-y-deterioro"><strong>6.1.2 Variables Numéricas Críticas (Edad y Deterioro)</strong></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#histograma-interactivo-para-la-edad-del-medidor">Histograma Interactivo para la Edad del Medidor</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#histograma-interactivo-para-el-deterioro-del-consumo">Histograma Interactivo para el Deterioro del Consumo</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#variables-categoricas-criticas-tecnologia-y-metodo-facturado"><strong>6.1.3 Variables Categóricas Críticas (Tecnología y Método Facturado)</strong></a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#conteo-de-tecnologia-de-medidores">Conteo de Tecnología de Medidores</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Conteo de Tecnología de Medidores</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-bivariado-cruces-vs-variable-respuesta"><strong>6.2 Análisis Bivariado (Cruces vs. Variable Respuesta)</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#edad-del-medidor-vs-prioridad-de-cambio-validacion-de-obsolescencia"><strong>6.2.1 Edad del Medidor vs. Prioridad de Cambio (Validación de Obsolescencia)</strong></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#aseguramos-que-la-edad-sea-numerica-ya-sabemos-que-es-int64-pero-esto-limpia-cualquier-anomalia">1. Aseguramos que la edad sea numérica (ya sabemos que es int64, pero esto limpia cualquier anomalía)</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#forzamos-a-que-prioridad-cambio-sea-de-tipo-entero-para-evitar-problemas-de-mapeo">2. Forzamos a que prioridad_cambio sea de tipo entero para evitar problemas de mapeo</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#mapeamos-las-etiquetas-usando-un-diccionario-seguro">3. Mapeamos las etiquetas usando un diccionario seguro</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#filtramos-el-dataframe-para-excluir-filas-que-no-tengan-un-mapeo-valido-para-que-no-pasen-nan-a-plotly">4. Filtramos el DataFrame para excluir filas que no tengan un mapeo válido (para que no pasen NaN a Plotly)</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#volvemos-a-limpiar-cualquier-fila-donde-la-edad-haya-quedado-vacia">5. Volvemos a limpiar cualquier fila donde la Edad haya quedado vacía</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#dibujamos-el-boxplot-interactivo">6. Dibujamos el Boxplot interactivo</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#ajuste-extra-para-asegurar-que-el-eje-y-se-escale-automaticamente-y-se-muestre-limpio">Ajuste extra para asegurar que el eje Y se escale automáticamente y se muestre limpio</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deterioro-del-consumo-vs-prioridad-de-cambio-validacion-de-submedicion"><strong>6.2.2 Deterioro del Consumo vs. Prioridad de Cambio (Validación de Submedición)</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tecnologia-vs-prioridad-de-cambio-grafico-apilado-al-100"><strong>6.2.3 Tecnología vs. Prioridad de Cambio (Gráfico Apilado al 100%)</strong></a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#calculamos-las-proporciones-cruzadas">Calculamos las proporciones cruzadas</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#despivotamos-para-plotly">Despivotamos para Plotly</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-multivariado-y-correlacion"><strong>6.3 Análisis Multivariado y Correlación</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#matriz-de-correlacion-numerica-interactiva"><strong>6.3.1 Matriz de Correlación Numérica Interactiva</strong></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#seleccionamos-las-columnas-numericas-clave">Seleccionamos las columnas numéricas clave</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#simulacion-de-mapa-geografico-scatter-espacial"><strong>6.3.2 Simulación de Mapa Geográfico (Scatter Espacial)</strong></a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#aseguramos-la-limpieza-previa-de-etiquetas">1. Aseguramos la limpieza previa de etiquetas</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#calculamos-las-proporciones-de-cambio-agrupadas-por-barrio">2. Calculamos las proporciones de cambio agrupadas por Barrio</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#multiplicamos-por-100-para-tener-el-valor-en-porcentaje-real-de-criticidad">Multiplicamos por 100 para tener el valor en porcentaje real de criticidad</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#contamos-cuantos-medidores-totales-tiene-cada-barrio-para-evitar-mostrar">3. Contamos cuántos medidores totales tiene cada barrio para evitar mostrar</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#barrios-con-1-solo-medidor-que-distorsionen-el-porcentaje-opcional-pero-muy-tecnico">barrios con 1 solo medidor que distorsionen el porcentaje (opcional pero muy técnico)</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#unimos-las-tablas">Unimos las tablas</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#filtramos-para-quedarnos-con-barrios-que-tengan-una-muestra-representativa-ej-mas-de-50-medidores">Filtramos para quedarnos con barrios que tengan una muestra representativa (ej. más de 50 medidores)</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#seleccionamos-el-top-20-de-barrios-con-mayor-porcentaje-de-medidores-a-cambiar">4. Seleccionamos el Top 20 de barrios con mayor porcentaje de medidores a cambiar</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#ordenamos-de-menor-a-mayor-para-que-en-el-grafico-horizontal-el-peor-quede-arriba">Ordenamos de menor a mayor para que en el gráfico horizontal el peor quede arriba</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#creamos-el-grafico-de-barras-horizontales-interactivo-con-plotly">5. Creamos el gráfico de barras horizontales interactivo con Plotly</a></li>
+</ul>
+
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The Jupyter Book community
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

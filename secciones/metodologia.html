@@ -1,0 +1,496 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>3. Metodología &#8212; My Jupyter Book</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'secciones/metodologia';</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">My Jupyter Book</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Proyecto Análisis deterioro de Medidores
+                </a>
+            </li>
+        </ul>
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../deterioro.html"><strong>1. Contexto</strong></a></li>
+
+
+
+
+
+
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/secciones/metodologia.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>3. Metodología</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tratamiento-estadistico-y-pruebas-no-parametricas"><strong>3.1 Tratamiento Estadístico y Pruebas No Paramétricas</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-de-solapamiento"><strong>3.2 Análisis de Solapamiento</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-multivariado-y-control-de-multicolinealidad"><strong>3.3 Análisis Multivariado y Control de Multicolinealidad</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fases-del-procesamiento"><strong>3.4 Fases del Procesamiento</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#herramientas-tecnologicas"><strong>3.5 Herramientas Tecnológicas</strong></a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="metodologia">
+<h1><strong>3. Metodología</strong><a class="headerlink" href="#metodologia" title="Link to this heading">#</a></h1>
+<p>El presente estudio se desarrolla bajo un enfoque cuantitativo, pues se trabaja con variables numéricas, métricas de consumo y estadísticas operativas, de alcance descriptivo-correlacional, ya que se busca describir el estado actual de los equipos y evaluar cómo se relacionan estas variables operativas y comerciales con la necesidad de sustitución. Esto tiene como fin la identificación de patrones de desgaste y la predicción oportuna del fallo total en los medidores de acueducto de la ciudad de Barranquilla. La metodología se estructura en las siguientes fases técnicas:</p>
+<section id="tratamiento-estadistico-y-pruebas-no-parametricas">
+<h2><strong>3.1 Tratamiento Estadístico y Pruebas No Paramétricas</strong><a class="headerlink" href="#tratamiento-estadistico-y-pruebas-no-parametricas" title="Link to this heading">#</a></h2>
+<p>Dado que las variables cuantitativas del conjunto de datos, tales como la “Edad del Medidor”, la “Lectura Acumulada” y el promedio de metros cúbicos facturados desde 2021, suelen presentar distribuciones asimétricas, una alta presencia de valores atípicos (debido a consumos atípicos de grandes clientes o predios desocupados) y un marcado desbalance de clases (donde la cantidad de medidores operativos supera a los que requieren cambio inmediato), se realizarán pruebas no paramétricas para mayor robustez.</p>
+<p>En consecuencia, se aplicará la prueba no paramétrica de U de Mann-Whitney. Esta prueba permite comparar las medianas de las distribuciones de consumo y edad entre el grupo de medidores que requieren reemplazo (“Sí”) y los que no (“No”), sin asumir una distribución normal, garantizando la validez estadística de las comparaciones realizadas en el Análisis Exploratorio de Datos (EDA).</p>
+<p>Por otro lado, para evaluar la capacidad discriminativa de las variables continuas con respecto a la decisión de sustitución, se calculará el coeficiente de correlación biserial puntual (RBC). Este coeficiente permite cuantificar la relación entre una variable numérica (ej. promedio de m³ consumidos) y una variable binaria (la variable respuesta de cambio de medidor: 0 = No cambiar, 1 = Sí cambiar). Valores de RBC cercanos a <span class="math notranslate nohighlight">\(\pm1\)</span> indican que la variable separa claramente ambos grupos, mientras que valores cercanos a 0 indican un fuerte solapamiento y poca capacidad discriminativa, empleando la siguiente escala de evaluación:</p>
+<p>Rango de RBC (Valor Absoluto)         – Capacidad Discriminante</p>
+<p><span class="math notranslate nohighlight">\(\lvert RBC \rvert &gt; 0.5\)</span>             – Alta capacidad discriminante</p>
+<p><span class="math notranslate nohighlight">\(0.3 \le \lvert RBC \rvert \le 0.5\)</span>   – Capacidad discriminante moderada</p>
+<p><span class="math notranslate nohighlight">\(\lvert RBC \rvert &lt; 0.3\)</span>             – Baja capacidad discriminante</p>
+</section>
+<section id="analisis-de-solapamiento">
+<h2><strong>3.2 Análisis de Solapamiento</strong><a class="headerlink" href="#analisis-de-solapamiento" title="Link to this heading">#</a></h2>
+<p>Un componente importante a definir en el análisis del parque de medidores es el solapamiento de clases. Este fenómeno ocurre cuando los valores de una variable predictora (por ejemplo, tener una “Edad del Medidor” de 5 años o un consumo promedio de 15 m³) se mezclan o coinciden tanto en el grupo de medidores que fallaron como en el grupo de los que siguen funcionando óptimamente.</p>
+<p>Identificación: Se analiza y visualiza mediante diagramas de densidad y diagramas de caja (boxplots). Un alto solapamiento indica que la variable por sí sola no permite distinguir si el medidor debe cambiarse o no, debido a que ambos grupos comparten comportamientos muy similares. Por el contrario, un bajo solapamiento señala un alto poder predictivo de la variable.</p>
+<p>Justificación: Analizar el solapamiento es crucial para entender por qué ciertas variables comerciales o técnicas pueden carecer de fuerza predictiva individual y comprender por qué los modelos de clasificación podrían presentar errores (falsos positivos o falsos negativos) en zonas críticas de la distribución donde ambos estados del medidor comparten características idénticas.</p>
+</section>
+<section id="analisis-multivariado-y-control-de-multicolinealidad">
+<h2><strong>3.3 Análisis Multivariado y Control de Multicolinealidad</strong><a class="headerlink" href="#analisis-multivariado-y-control-de-multicolinealidad" title="Link to this heading">#</a></h2>
+<p>Para asegurar la estabilidad, interpretabilidad y correcto desempeño del modelo predictivo (inicialmente planteado mediante una regresión logística), se analizarán los siguientes componentes:</p>
+<ol class="arabic simple">
+<li><p>Matrices de Correlación: Para identificar relaciones lineales y dependencias directas entre las variables numéricas del sistema (por
+ejemplo, la relación natural entre la “Lectura Acumulada” y la “Edad del Medidor”).</p></li>
+<li><p>Factor de Inflación de la Varianza (VIF): Utilizado para detectar problemas de multicolinealidad. Esto permitirá descartar variables
+redundantes (como un fuerte solapamiento entre el “Último Consumo Facturado” mensual y el “Promedio de Consumo desde 2021”), optimizando
+la eficiencia computacional y la precisión del modelo base.</p></li>
+</ol>
+</section>
+<section id="fases-del-procesamiento">
+<h2><strong>3.4 Fases del Procesamiento</strong><a class="headerlink" href="#fases-del-procesamiento" title="Link to this heading">#</a></h2>
+<p>El flujo de trabajo técnico sigue el estándar metodológico de la ciencia de datos:</p>
+<ol class="arabic simple">
+<li><p>Preprocesamiento: Verificación de la integridad de la tabla historico, ejecutando la revisión de valores faltantes (especialmente en campos abiertos como “Observación del Lector”), registros duplicados por cuenta de cliente y consistencia en los tipos de datos. Adicionalmente, se aplicarán transformaciones matemáticas (como el logaritmo natural) en las variables de consumo y lectura acumulada dentro de las visualizaciones para facilitar la interpretación de datos altamente sesgados.</p></li>
+<li><p>Análisis Exploratorio (EDA): Realización de análisis univariado y bivariado cruzando las variables predictoras contra la variable respuesta (Cambio de medidor: Sí/No), evaluando el impacto de la “Tecnología”, “Diámetro” y “Marca” en la durabilidad del equipo. Se incluye el análisis multivariado y control de multicolinealidad descrito anteriormente.</p></li>
+<li><p>Evaluación del Desbalance: Análisis de la proporción de la clase minoritaria (medidores que efectivamente requieren sustitución) para contextualizar y seleccionar correctamente las métricas de desempeño del modelo (como F1-Score o AUC-ROC en lugar del Accuracy simple).</p></li>
+<li><p>Modelado Base: Implementación de un modelo de regresión logística para establecer un punto de referencia (baseline) en la predicción binaria del deterioro de medidores.</p></li>
+</ol>
+</section>
+<section id="herramientas-tecnologicas">
+<h2><strong>3.5 Herramientas Tecnológicas</strong><a class="headerlink" href="#herramientas-tecnologicas" title="Link to this heading">#</a></h2>
+<p>El análisis, procesamiento y modelado se ejecutan utilizando el lenguaje de programación Python, apoyado en un ecosistema de librerías especializadas:</p>
+<ol class="arabic simple">
+<li><p>pandas y numpy: Para la manipulación, limpieza, filtrado y transformación de la estructura de datos de la tabla historico.</p></li>
+<li><p>scipy.stats y pingouin: Para la ejecución robusta de las pruebas estadísticas de U de Mann-Whitney y los cálculos del coeficiente de correlación biserial puntual (RBC).</p></li>
+<li><p>matplotlib, seaborn y plotly: Para la construcción de la línea gráfica del proyecto, generando diagramas de caja, curvas de densidad y gráficos interactivos que permitan entender visualmente el comportamiento de los medidores.</p></li>
+<li><p>statsmodels: Para el cálculo del Factor de Inflación de la Varianza (VIF) y el control de la multicolinealidad en el modelado.</p></li>
+<li><p>warnings: Para el control y gestión de alertas del sistema, garantizando un flujo de ejecución limpio durante el procesamiento de los datos.</p></li>
+</ol>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./secciones"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tratamiento-estadistico-y-pruebas-no-parametricas"><strong>3.1 Tratamiento Estadístico y Pruebas No Paramétricas</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-de-solapamiento"><strong>3.2 Análisis de Solapamiento</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-multivariado-y-control-de-multicolinealidad"><strong>3.3 Análisis Multivariado y Control de Multicolinealidad</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fases-del-procesamiento"><strong>3.4 Fases del Procesamiento</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#herramientas-tecnologicas"><strong>3.5 Herramientas Tecnológicas</strong></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The Jupyter Book community
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
